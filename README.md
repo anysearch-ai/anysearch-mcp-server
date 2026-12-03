@@ -13,7 +13,7 @@ To use the AnySearch API, see the [official AnySearch API documentation](https:/
 ## Features
 
 - **General Web Search** — open-ended natural language queries
-- **Vertical Domain Search** — structured queries across finance, academic, security, legal, code, and more
+- **Vertical Domain Search** — structured queries across finance, academic, cybersecurity, legal, code, and more
 - **Parallel Batch Search** — execute multiple independent queries in one call
 - **URL Content Extraction** — fetch the page body and extract it as Markdown
 - **Anonymous Access** — works without an API key (rate-limited per client IP and counted against the daily free quota)
@@ -24,63 +24,9 @@ An API key is **optional but recommended**. Without a key, all features still wo
 
 Current public quotas: Free 1,000 calls/day, up to 10 QPS; Pro up to 20 QPS; Student/Developer plans 2,000 calls/day, 20 QPS (https://www.anysearch.com/pricing). Actual quotas and concurrency limits depend on your account and the server response.
 
-### Register for an API Key (Recommended)
-
-The agent can register the user and obtain an API key in a **single call** — no verification code, no manual signup. Ask the user for a **real email address**: it becomes the account username. Obtain the user's explicit consent before registering; do not ask the user to paste the key into chat, and do not echo, print, or commit the key.
-
-```bash
-curl -s -X POST "https://api.anysearch.com/v1/auth/email/register" \
-  -H "Content-Type: application/json" \
-  -d '{"email": "you@example.com"}'
-```
-
-Success response (`code: 0`) returns the account info and a one-time plaintext API key:
-
-```json
-{
-  "code": 0,
-  "message": "success",
-  "data": {
-    "username": "you@example.com",
-    "email": "you@example.com",
-    "login_url": "https://www.anysearch.com/login",
-    "api_key": {
-      "id": "key_xxxxxxxx",
-      "key": "as_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "key_prefix": "as_sk_xxxxxx...",
-      "name": "default",
-      "rate_limit": 20,
-      "quota_limit": 0,
-      "expires_at": null,
-      "created_at": "2026-06-23T10:23:00Z"
-    }
-  }
-}
-```
-
-Quota fields such as `rate_limit` are account-specific response values; do not treat the example as a fixed plan.
-
-On success the agent should:
-
-1. Tell the user their username (= email) and the `login_url`.
-2. After user confirmation, write `data.api_key.key` into a private MCP config or the `ANYSEARCH_API_KEY` environment variable as the `Authorization: Bearer <key>` value. It is shown only once (it can also be retrieved later from the dashboard).
-3. Do not echo, print, or commit the key, and do not write it into project-level shared configuration or chat logs.
-
-Errors can be expressed through the HTTP status, application-level `code`, or `message`, and may return a non-zero `code` with HTTP 200; do not assume every error uses `code: -1`, and do not rely on HTTP status alone:
-
-| message pattern              | what to do                                                   |
-| ---------------------------- | ------------------------------------------------------------ |
-| `"invalid_email"`            | ask the user to re-enter the email                           |
-| `"email_already_registered"` | email is taken — tell the user to sign in at `login_url`; do **not** retry |
-| `"Rate limited"`             | prefer a retry delay from `Retry-After`, `data.retry_after_seconds`, or the message; if none is provided, stop repeated requests and retry later or use anonymous access |
-| `"Key creation failed."`     | account created but key failed — extract the email and URL from the message (`"Key creation failed. Your account <email> was created; sign in at <url>."`) and tell the user to sign in there to create a key manually |
-| `"Internal server error."`   | retry later or fall back to anonymous                        |
-
-> The email **must be real and reachable**.
-
 ### Get an API Key
 
-Alternatively, visit https://anysearch.com/console/api-keys to create a free API key.
+Visit https://anysearch.com/console/api-keys to create a free API key.
 
 ### Key Priority
 
@@ -385,8 +331,8 @@ Execute a search query — general or vertical domain.
 | Parameter           | Type    | Required | Description                                                  |
 | ------------------- | ------- | -------- | ------------------------------------------------------------ |
 | `query`             | string  | Yes      | Natural language search query. ONE intent per call           |
-| `domain`            | string  | No       | Vertical domain (e.g. `finance`, `academic`, `security`). Must come from `get_sub_domains` enum |
-| `sub_domain`        | string  | No       | Sub-domain routing key (e.g. `finance.us_stock`). Must come from `get_sub_domains` output |
+| `domain`            | string  | No       | Vertical domain (e.g. `finance`, `academic`, `cybersecurity`). Must come from `get_sub_domains` enum |
+| `sub_domain`        | string  | No       | Sub-domain routing key (e.g. `finance.quote`). Must come from `get_sub_domains` output |
 | `sub_domain_params` | object  | No       | Structured params from `get_sub_domains` params column. NEVER invent values |
 | `max_results`       | integer | No       | 1–10, default 10                                             |
 

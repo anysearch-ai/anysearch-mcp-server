@@ -13,7 +13,7 @@
 ## 功能
 
 - **通用网页搜索** —— 开放式自然语言查询
-- **垂直领域搜索** —— 支持金融、学术、安全、法律、代码等领域的结构化查询
+- **垂直领域搜索** —— 支持金融、学术、网络安全、法律、代码等领域的结构化查询
 - **并行批量搜索** —— 在一次调用中执行多个独立查询
 - **URL 内容提取** —— 获取页面正文并提取为 Markdown
 - **匿名访问** —— 无需 API key 即可使用（按 IP 限流，计入每日免费额度）
@@ -24,63 +24,9 @@ API key **是可选项，但建议配置**。即使没有 key，所有功能仍�
 
 当前公开额度为：Free 1,000 次/天、最高 10 QPS；Pro 最高 20 QPS；学生/开发者计划 2,000 次/天、20 QPS （https://www.anysearch.com/pricing）。实际额度和并发限制以账户及服务端响应为准。
 
-### 注册获取 API Key（推荐）
-
-智能体可以在**一次调用**中完成用户注册并获取 API key —— 无需验证码，无需手动注册。向用户索取一个**真实邮箱地址**：它将作为账户用户名。注册前必须获得用户明确同意；不要要求用户把 key 粘贴到聊天中，也不要回显、打印或提交 key。
-
-```bash
-curl -s -X POST "https://api.anysearch.com/v1/auth/email/register" \
-  -H "Content-Type: application/json" \
-  -d '{"email": "you@example.com"}'
-```
-
-成功响应（`code: 0`）会返回账户信息和仅显示一次的明文 API key：
-
-```json
-{
-  "code": 0,
-  "message": "success",
-  "data": {
-    "username": "you@example.com",
-    "email": "you@example.com",
-    "login_url": "https://www.anysearch.com/login",
-    "api_key": {
-      "id": "key_xxxxxxxx",
-      "key": "as_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "key_prefix": "as_sk_xxxxxx...",
-      "name": "default",
-      "rate_limit": 20,
-      "quota_limit": 0,
-      "expires_at": null,
-      "created_at": "2026-06-23T10:23:00Z"
-    }
-  }
-}
-```
-
-`rate_limit` 等额度字段以实际响应为准，不要把示例值视为固定套餐。
-
-成功后，智能体应当：
-
-1. 告知用户其用户名（= 邮箱）和 `login_url`。
-2. 在获得用户确认后，将 `data.api_key.key` 写入私有 MCP 配置或环境变量 `ANYSEARCH_API_KEY`，作为 `Authorization: Bearer <key>` 的值。它只显示一次（之后也可从控制台重新获取）。
-3. 不要回显、打印、提交 key，也不要将 key 写入项目级共享配置或聊天记录。
-
-错误响应可能使用 HTTP 状态码、应用级 `code` 或 `message`，也可能在 HTTP 200 下返回非零 `code`；不要假设所有错误的 `code` 都是 `-1`，也不要只看 HTTP 状态：
-
-| message 特征                 | 处理方式                                                     |
-| ---------------------------- | ------------------------------------------------------------ |
-| `"invalid_email"`            | 请用户重新输入邮箱                                           |
-| `"email_already_registered"` | 邮箱已被注册 —— 告知用户在 `login_url` 登录；**不要**重试    |
-| `"Rate limited"`             | 优先读取 `Retry-After`、`data.retry_after_seconds` 或 message 中的重试时间；未提供时间时停止连续请求，稍后再试或先使用匿名访问 |
-| `"Key creation failed."`     | 账户已创建，但 key 创建失败 —— 从 message 中提取邮箱和 URL（`"Key creation failed. Your account <email> was created; sign in at <url>."`），告知用户在该地址登录并手动创建 key |
-| `"Internal server error."`   | 稍后重试，或回退到匿名访问                                   |
-
-> 该邮箱**必须真实且可接收邮件**。
-
 ### 获取 API Key
 
-也可访问 https://anysearch.com/console/api-keys 创建免费 API key。
+访问 https://anysearch.com/console/api-keys 创建免费 API key。
 
 ### Key 优先级
 
@@ -385,8 +331,8 @@ OMP 会在配置值中展开 `${VAR}` 和 `${VAR:-default}`。设置 `ANYSEARCH_
 | 参数                | 类型    | 必填 | 说明                                                         |
 | ------------------- | ------- | ---- | ------------------------------------------------------------ |
 | `query`             | string  | 是   | 自然语言搜索查询。每次调用只包含一个意图                     |
-| `domain`            | string  | 否   | 垂直领域（例如 `finance`、`academic`、`security`）。必须来自 `get_sub_domains` 枚举 |
-| `sub_domain`        | string  | 否   | 子领域路由 key（例如 `finance.us_stock`）。必须来自 `get_sub_domains` 输出 |
+| `domain`            | string  | 否   | 垂直领域（例如 `finance`、`academic`、`cybersecurity`）。必须来自 `get_sub_domains` 枚举 |
+| `sub_domain`        | string  | 否   | 子领域路由 key（例如 `finance.quote`）。必须来自 `get_sub_domains` 输出 |
 | `sub_domain_params` | object  | 否   | 来自 `get_sub_domains` params 列的结构化参数。**绝不要**臆造参数值 |
 | `max_results`       | integer | 否   | 1–10，默认为 10                                              |
 
