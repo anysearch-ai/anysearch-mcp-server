@@ -338,6 +338,8 @@ OMP 会在配置值中展开 `${VAR}` 和 `${VAR:-default}`。设置 `ANYSEARCH_
 
 不传 `domain` 的通用搜索可以直接调用，无需先调用 `get_sub_domains`；一旦要传 `domain`，必须先调用 `get_sub_domains` 获取合法的 `sub_domain` 和参数定义。
 
+`search` 和 `batch_search` 返回的每条结果可能包含可选的 `published_at` 字段（string），表示上游返回的发布时间。它可能是绝对时间，也可能是 `3 hours ago` 这类相对值；不可用时省略。
+
 ### `get_sub_domains`
 
 查询垂直领域目录。**使用 domain 进行任何搜索前都必须先调用** —— 返回有效的 sub_domains 及其参数 schema。

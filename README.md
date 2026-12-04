@@ -338,6 +338,8 @@ Execute a search query — general or vertical domain.
 
 General search without `domain` can be called directly without `get_sub_domains`; once you pass `domain`, you must call `get_sub_domains` first to obtain a valid `sub_domain` and parameter definitions.
 
+Results returned by `search` and `batch_search` may include an optional `published_at` field (string): the upstream publication time. It may be an absolute timestamp or a relative value such as `3 hours ago`, and is omitted when unavailable.
+
 ### `get_sub_domains`
 
 Query the vertical domain directory. **Required before any search that uses a domain** — returns valid sub_domains and their parameter schemas.
