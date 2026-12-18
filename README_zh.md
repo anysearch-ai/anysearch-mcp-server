@@ -361,7 +361,7 @@ OMP 会在配置值中展开 `${VAR}` 和 `${VAR:-default}`。设置 `ANYSEARCH_
 
 ### `extract`
 
-从 URL 获取页面正文并以 Markdown 返回。支持 HTML/XHTML、纯文本、JSON 和 Markdown；不支持 PDF、DOC/DOCX、图片、音视频、压缩包等二进制格式。HTML/纯文本内容超过 50,000 个字符时会被截断；超大 JSON/Markdown 会返回错误。
+从 URL 获取可读内容（HTML 页面会转换为 Markdown 返回）。支持 HTML/XHTML、文本型 PDF、纯文本、Markdown、JSON、XML（含 RSS/Atom/Sitemap）、CSV/TSV、YAML 及 Wiki 文本；不支持扫描/加密 PDF（不支持 OCR）、Office 文档（DOC/DOCX、XLS/XLSX、PPT/PPTX）、图片、音视频、压缩包、流媒体、播放列表及其他二进制格式。输出可能会在 50,000 字符处截断（JSON/XML/Markdown 返回不带截断标记的 50,000 字符前缀）；源响应体积过大时会返回错误。
 
 | 参数  | 类型   | 必填 | 说明                                |
 | ----- | ------ | ---- | ----------------------------------- |

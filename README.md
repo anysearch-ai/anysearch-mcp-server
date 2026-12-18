@@ -361,7 +361,7 @@ Execute 1–5 independent search queries in parallel. Single failure does not bl
 
 ### `extract`
 
-Fetch the page body from a URL and return it as Markdown. Supports HTML/XHTML, plain text, JSON, and Markdown; does not support PDF, DOC/DOCX, images, audio/video, archives, or other binary formats. HTML/plain-text content longer than 50,000 characters is truncated; oversized JSON/Markdown returns an error.
+Fetch readable content from a URL (HTML pages are returned as Markdown). Supports HTML/XHTML, text-based PDF, plain text, Markdown, JSON, XML (including RSS/Atom/Sitemap), CSV/TSV, YAML, and Wiki text; does not support scanned/encrypted PDFs (no OCR), Office documents (DOC/DOCX, XLS/XLSX, PPT/PPTX), images, audio/video, archives, streaming media, playlists, or other binary formats. Output may be truncated at 50,000 characters (JSON/XML/Markdown returns a 50,000-character prefix without a truncation marker); oversized source responses return an error.
 
 | Parameter | Type   | Required | Description                          |
 | --------- | ------ | -------- | ------------------------------------ |
