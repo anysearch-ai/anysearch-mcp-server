@@ -385,12 +385,15 @@ OMP 会在配置值中展开 `${VAR}` 和 `${VAR:-default}`。设置 `ANYSEARCH_
 { "domains": ["code"] }
 ```
 
-接口返回 2 个子领域及各自参数 schema：
+接口返回 3 个子领域及各自参数 schema：
 
-| sub_domain     | 用途                                                         | 参数                           |
-| -------------- | ------------------------------------------------------------ | ------------------------------ |
-| `code.doc`     | 按库名与主题查询 npm/PyPI/Cargo 等生态的开发者文档与代码示例 | `library`（必填）              |
-| `code.snippet` | 在 1M+ 公开 GitHub 仓库中按正则与语言搜索真实代码实现        | `lang`、`path`、`repo`（可选） |
+| sub_domain     | 用途                                                                 | 参数 |
+| -------------- | -------------------------------------------------------------------- | ---- |
+| `code.doc`     | 检索库、框架或仓库的官方文档、README 与 API 指南                      | `library`、`precision`、`read_id`（可选） |
+| `code.qa`      | 检索 GitHub Issues / Discussions 中的报错、回归与工程问答             | `library`、`precision`、`read_id`（可选） |
+| `code.snippet` | 在公开 GitHub 仓库中检索源码、AST 符号（`sym:<id>`）与文件路径        | `lang`、`path`、`repo`、`regex`、`precision`、`read_id`（可选） |
+
+> `code.snippet` 请直接传代码片段、符号名或正则，不要传整句自然语言。
 
 `sub_domain` 和 `params` 的实际键名以本次返回为准。
 
