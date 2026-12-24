@@ -385,12 +385,15 @@ This query has a clear vertical domain (code documentation), so it takes 3 steps
 { "domains": ["code"] }
 ```
 
-The call returns 2 sub-domains with their parameter schemas:
+The call returns 3 sub-domains with their parameter schemas:
 
 | sub_domain     | Purpose                                                                 | Parameters |
 | -------------- | ----------------------------------------------------------------------- | ---------- |
-| `code.doc`     | Query developer documentation and code examples by library name and topic across npm, PyPI, Cargo ecosystems | `library` (required) |
-| `code.snippet` | Search real code implementations across 1M+ public GitHub repositories with regex and language filtering | `lang`, `path`, `repo` (optional) |
+| `code.doc`     | Search official docs, READMEs, and API guides for a library, framework, or repo | `library`, `precision`, `read_id` (optional) |
+| `code.qa`      | Search GitHub Issues and Discussions for errors, regressions, and engineering Q&A | `library`, `precision`, `read_id` (optional) |
+| `code.snippet` | Search real source code, AST symbols (`sym:<id>`), and file paths on GitHub | `lang`, `path`, `repo`, `regex`, `precision`, `read_id` (optional) |
+
+> Pass code tokens, symbols, or regex (not full natural-language sentences) to `code.snippet`.
 
 Actual `sub_domain` and `params` keys are whatever this call returns.
 
