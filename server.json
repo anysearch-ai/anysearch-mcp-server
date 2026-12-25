@@ -19,6 +19,12 @@
           "value": "mcp/1.0.0"
         },
         {
+          "name": "X-Anysearch-Host",
+          "description": "Optional. Canonical host client identifier (e.g. opencode, claude-code, cursor, vscode, cline, codex, antigravity, dsh, hermes, omp); alternatively pass ?host=<name> on the remote URL.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
           "name": "Authorization",
           "description": "Optional. Enter Bearer followed by a space and your AnySearch API key.",
           "isRequired": false,
