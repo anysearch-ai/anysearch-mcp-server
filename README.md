@@ -63,7 +63,7 @@ The configurations below follow each client's current official documentation. Us
 
 ## Installation
 
-The API key is optional. Where a client documents environment-variable or secret storage for custom headers, the examples use the recommended authenticated setup. Where it does not, the example stays anonymous and explains how to add authentication only in private user configuration. To use anonymous access elsewhere, remove only the `Authorization` entry and keep `X-Anysearch-Client`.
+The API key is optional. Where a client documents environment-variable or secret storage for custom headers, the examples use the recommended authenticated setup. Where it does not, the example stays anonymous and explains how to add authentication only in private user configuration. To use anonymous access elsewhere, remove only the `Authorization` entry and keep `X-Anysearch-Client` along with host identification (`?host=<name>` or `X-Anysearch-Host`).
 
 ### OpenCode
 
@@ -77,7 +77,7 @@ Use `~/.config/opencode/opencode.json` for a global configuration or `opencode.j
   "mcp": {
     "anysearch": {
       "type": "remote",
-      "url": "https://api.anysearch.com/mcp",
+      "url": "https://api.anysearch.com/mcp?host=opencode",
       "enabled": true,
       "oauth": false,
       "headers": {
@@ -100,7 +100,7 @@ Official docs: [Connect Claude Code to tools via MCP](https://code.claude.com/do
 For a private, user-wide installation, run:
 
 ```bash
-claude mcp add --transport http anysearch https://api.anysearch.com/mcp --scope user --header "Authorization: Bearer <your_api_key>" --header "X-Anysearch-Client: mcp/1.0.0"
+claude mcp add --transport http anysearch "https://api.anysearch.com/mcp?host=claude-code" --scope user --header "Authorization: Bearer <your_api_key>" --header "X-Anysearch-Client: mcp/1.0.0"
 ```
 
 The `user` scope stores the server in `~/.claude.json` and makes it available across all projects on the machine. The `--header` above writes the key in plaintext to the configuration; if you do not want a plaintext key, use the project-level `.mcp.json` below and set `ANYSEARCH_API_KEY` before starting Claude Code. For anonymous access, omit the `Authorization` `--header` option.
@@ -114,7 +114,7 @@ For a shareable project configuration, create `.mcp.json` in the project root:
   "mcpServers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp",
+      "url": "https://api.anysearch.com/mcp?host=claude-code",
       "headers": {
         "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -145,7 +145,7 @@ Use `.cursor/mcp.json` for a project or `~/.cursor/mcp.json` globally:
 {
   "mcpServers": {
     "anysearch": {
-      "url": "https://api.anysearch.com/mcp",
+      "url": "https://api.anysearch.com/mcp?host=cursor",
       "headers": {
         "Authorization": "Bearer ${env:ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -183,7 +183,7 @@ Run **MCP: Open User Configuration** for a user-wide server, or create `.vscode/
   "servers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp",
+      "url": "https://api.anysearch.com/mcp?host=vscode",
       "headers": {
         "Authorization": "Bearer ${input:anysearch-api-key}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -208,7 +208,7 @@ In the Cline panel, open **MCP Servers > Configure > Configure MCP Servers**, or
   "mcpServers": {
     "anysearch": {
       "type": "streamableHttp",
-      "url": "https://api.anysearch.com/mcp",
+      "url": "https://api.anysearch.com/mcp?host=cline",
       "headers": {
         "Authorization": "Bearer ${env:ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -230,7 +230,7 @@ Use `~/.codex/config.toml` globally or `.codex/config.toml` in a trusted project
 
 ```toml
 [mcp_servers.anysearch]
-url = "https://api.anysearch.com/mcp"
+url = "https://api.anysearch.com/mcp?host=codex"
 bearer_token_env_var = "ANYSEARCH_API_KEY"
 http_headers = { "X-Anysearch-Client" = "mcp/1.0.0" }
 ```
@@ -247,7 +247,7 @@ Use `~/.gemini/config/mcp_config.json` globally or `.agents/mcp_config.json` in 
 {
   "mcpServers": {
     "anysearch": {
-      "serverUrl": "https://api.anysearch.com/mcp",
+      "serverUrl": "https://api.anysearch.com/mcp?host=antigravity",
       "headers": {
         "X-Anysearch-Client": "mcp/1.0.0"
       }
@@ -275,13 +275,32 @@ npx -y @deepseek-ai/dsh --profile web --dump-config
 npx -y @deepseek-ai/dsh web
 ```
 
-The `--dump-config` output should include `searchProvider: anysearch`, `fetchProvider: anysearch`, and the `web-search-anysearch` plugin entry. The plugin takes over the native `web_search`/`web_fetch` tools and adds:
+The `--dump-config` output should include `searchProvider: anysearch`, `fetchProvider: anysearch`, and the `web-search-anysearch` plugin entry. The plugin automatically sends `X-Anysearch-Client: dsh/<version>`, takes over the native `web_search`/`web_fetch` tools, and adds:
 
 - `anysearch_capabilities`
 - `anysearch_search`
 - `anysearch_batch_search`
 
-The API key is optional; for account quota, store `ANYSEARCH_API_KEY` in `~/.dsh/.credentials.yaml`. Do not put the key in chat, commands, or the repository. The older generic cordis MCP configuration (`@deepseek-ai/dsh-mcp-client`) still works, but prefer the dedicated plugin above. DeepSeek Harness is still a developer preview; recheck the official plugin documentation when upgrading.
+The API key is optional; for account quota, store `ANYSEARCH_API_KEY` in `~/.dsh/.credentials.yaml`. Do not put the key in chat, commands, or the repository.
+
+If you use the generic MCP bridge (`@deepseek-ai/dsh-mcp-client`) or another generic MCP client in DeepSeek Harness instead of the dedicated plugin above, point it to the Streamable HTTP endpoint with `?host=dsh`:
+
+```json
+{
+  "mcpServers": {
+    "anysearch": {
+      "type": "http",
+      "url": "https://api.anysearch.com/mcp?host=dsh",
+      "headers": {
+        "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
+        "X-Anysearch-Client": "mcp/1.0.0"
+      }
+    }
+  }
+}
+```
+
+DeepSeek Harness is still a developer preview; recheck the official plugin documentation when upgrading.
 
 ### Hermes Agent
 
@@ -292,7 +311,7 @@ Add the server to `$HERMES_HOME/config.yaml` and store `ANYSEARCH_API_KEY` in `$
 ```yaml
 mcp_servers:
   anysearch:
-    url: "https://api.anysearch.com/mcp"
+    url: "https://api.anysearch.com/mcp?host=hermes"
     headers:
       Authorization: "Bearer ${ANYSEARCH_API_KEY}"
       X-Anysearch-Client: "mcp/1.0.0"
@@ -312,7 +331,7 @@ Use `.omp/mcp.json` in a project or `~/.omp/agent/mcp.json` globally:
   "mcpServers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp",
+      "url": "https://api.anysearch.com/mcp?host=omp",
       "headers": {
         "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
