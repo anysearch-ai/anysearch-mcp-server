@@ -63,7 +63,7 @@ https://api.anysearch.com/mcp
 
 ## 安装
 
-API key 是可选项。若客户端官方文档说明了自定义 Header 的环境变量或密钥存储方式，下面默认给出推荐的鉴权配置；若未说明，则示例保持匿名，并说明如何只在私有用户配置中添加鉴权。其他示例如需匿名访问，只删除 `Authorization` 项，并保留 `X-Anysearch-Client` 及宿主标识（`?host=<name>` 或 `X-Anysearch-Host`）。
+API key 是可选项。若客户端官方文档说明了自定义 Header 的环境变量或密钥存储方式，下面默认给出推荐的鉴权配置；若未说明，则示例保持匿名，并说明如何只在私有用户配置中添加鉴权。其他示例如需匿名访问，只删除 `Authorization` 项，并保留 `X-Anysearch-Client`。
 
 ### OpenCode
 
@@ -77,7 +77,7 @@ API key 是可选项。若客户端官方文档说明了自定义 Header 的环�
   "mcp": {
     "anysearch": {
       "type": "remote",
-      "url": "https://api.anysearch.com/mcp?host=opencode",
+      "url": "https://api.anysearch.com/mcp",
       "enabled": true,
       "oauth": false,
       "headers": {
@@ -100,7 +100,7 @@ OpenCode 使用 `{env:NAME}` 语法引用环境变量。`"oauth": false` 可避�
 如需仅供当前用户使用、并在本机所有项目中生效，运行：
 
 ```bash
-claude mcp add --transport http anysearch "https://api.anysearch.com/mcp?host=claude-code" --scope user --header "Authorization: Bearer <your_api_key>" --header "X-Anysearch-Client: mcp/1.0.0"
+claude mcp add --transport http anysearch https://api.anysearch.com/mcp --scope user --header "Authorization: Bearer <your_api_key>" --header "X-Anysearch-Client: mcp/1.0.0"
 ```
 
 `user` scope 会将服务写入 `~/.claude.json`，并在本机所有项目中提供。上面的 `--header` 会在执行时把 key 以明文写入配置；如果不想写入明文 key，请改用下面的项目级 `.mcp.json`，并在启动 Claude Code 前设置 `ANYSEARCH_API_KEY`。匿名访问时，省略 `Authorization` 对应的 `--header` 参数。
@@ -114,7 +114,7 @@ claude mcp add --transport http anysearch "https://api.anysearch.com/mcp?host=cl
   "mcpServers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp?host=claude-code",
+      "url": "https://api.anysearch.com/mcp",
       "headers": {
         "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -145,7 +145,7 @@ claude mcp list
 {
   "mcpServers": {
     "anysearch": {
-      "url": "https://api.anysearch.com/mcp?host=cursor",
+      "url": "https://api.anysearch.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -183,7 +183,7 @@ agent mcp list-tools anysearch
   "servers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp?host=vscode",
+      "url": "https://api.anysearch.com/mcp",
       "headers": {
         "Authorization": "Bearer ${input:anysearch-api-key}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -208,7 +208,7 @@ agent mcp list-tools anysearch
   "mcpServers": {
     "anysearch": {
       "type": "streamableHttp",
-      "url": "https://api.anysearch.com/mcp?host=cline",
+      "url": "https://api.anysearch.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -230,7 +230,7 @@ Cline IDE 支持在 `url`、`headers` 和 `env` 中使用 `${env:VAR}`。运行 
 
 ```toml
 [mcp_servers.anysearch]
-url = "https://api.anysearch.com/mcp?host=codex"
+url = "https://api.anysearch.com/mcp"
 bearer_token_env_var = "ANYSEARCH_API_KEY"
 http_headers = { "X-Anysearch-Client" = "mcp/1.0.0" }
 ```
@@ -247,7 +247,7 @@ http_headers = { "X-Anysearch-Client" = "mcp/1.0.0" }
 {
   "mcpServers": {
     "anysearch": {
-      "serverUrl": "https://api.anysearch.com/mcp?host=antigravity",
+      "serverUrl": "https://api.anysearch.com/mcp",
       "headers": {
         "X-Anysearch-Client": "mcp/1.0.0"
       }
@@ -283,14 +283,14 @@ npx -y @deepseek-ai/dsh web
 
 API key 可选；如需账户额度，将 `ANYSEARCH_API_KEY` 写入 `~/.dsh/.credentials.yaml`，不要把 key 放进会话、命令或仓库。
 
-如果在 DeepSeek Harness 中不使用上述专用插件，而是使用通用 MCP 客户端（如 `@deepseek-ai/dsh-mcp-client`），请将 MCP URL 配置为带 `?host=dsh` 的 Streamable HTTP 端点：
+如果在 DeepSeek Harness 中不使用上述专用插件，而是使用通用 MCP 客户端（如 `@deepseek-ai/dsh-mcp-client`），请将 MCP URL 配置为 Streamable HTTP 端点：
 
 ```json
 {
   "mcpServers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp?host=dsh",
+      "url": "https://api.anysearch.com/mcp",
       "headers": {
         "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"
@@ -311,7 +311,7 @@ DeepSeek Harness 仍处于 developer preview，升级时应重新核对官方插
 ```yaml
 mcp_servers:
   anysearch:
-    url: "https://api.anysearch.com/mcp?host=hermes"
+    url: "https://api.anysearch.com/mcp"
     headers:
       Authorization: "Bearer ${ANYSEARCH_API_KEY}"
       X-Anysearch-Client: "mcp/1.0.0"
@@ -331,7 +331,7 @@ mcp_servers:
   "mcpServers": {
     "anysearch": {
       "type": "http",
-      "url": "https://api.anysearch.com/mcp?host=omp",
+      "url": "https://api.anysearch.com/mcp",
       "headers": {
         "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
         "X-Anysearch-Client": "mcp/1.0.0"

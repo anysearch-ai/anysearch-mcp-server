@@ -20,7 +20,7 @@
         },
         {
           "name": "X-Anysearch-Host",
-          "description": "Optional. Canonical host client identifier (e.g. opencode, claude-code, cursor, vscode, cline, codex, antigravity, dsh, hermes, omp); alternatively pass ?host=<name> on the remote URL.",
+          "description": "Optional. Host client identifier for custom or generic MCP SDK clients that do not set a distinct clientInfo.name during MCP initialize.",
           "isRequired": false,
           "isSecret": false
         },
