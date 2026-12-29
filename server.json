@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.anysearch-ai/anysearch-mcp-server",
+  "name": "com.anysearch/anysearch-mcp",
   "title": "AnySearch",
   "description": "Search the web and domain-specific sources, run parallel queries, and extract web page content.",
   "repository": {
@@ -17,6 +17,12 @@
         {
           "name": "X-Anysearch-Client",
           "value": "mcp/1.0.0"
+        },
+        {
+          "name": "X-Anysearch-Host",
+          "description": "Optional. Host client identifier for custom or generic MCP SDK clients that do not set a distinct clientInfo.name during MCP initialize.",
+          "isRequired": false,
+          "isSecret": false
         },
         {
           "name": "Authorization",
