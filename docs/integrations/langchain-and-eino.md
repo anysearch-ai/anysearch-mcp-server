@@ -32,7 +32,10 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 
 
 async def main() -> None:
-    headers = {"X-Anysearch-Client": "examples/langchain-mcp/1.0.0"}
+    headers = {
+        "X-Anysearch-Client": "mcp/1.0.0",
+        "X-Anysearch-Host": "langchain",
+    }
     if api_key := os.getenv("ANYSEARCH_API_KEY"):
         headers["Authorization"] = f"Bearer {api_key}"
 
@@ -90,7 +93,8 @@ API_BASE = "https://api.anysearch.com"
 def _post(path: str, payload: Dict[str, Any], timeout: int = 30) -> Dict[str, Any]:
     headers = {
         "Content-Type": "application/json",
-        "X-Anysearch-Client": "examples/langchain-rest/1.0.0",
+        "X-Anysearch-Client": "sdk/1.0.0",
+        "X-Anysearch-Host": "langchain",
     }
     if api_key := os.getenv("ANYSEARCH_API_KEY"):
         headers["Authorization"] = f"Bearer {api_key}"
@@ -193,7 +197,10 @@ func findTool(ctx context.Context, tools []tool.BaseTool, name string) (tool.Inv
 
 func main() {
 	ctx := context.Background()
-	headers := map[string]string{"X-Anysearch-Client": "examples/eino-mcp/1.0.0"}
+	headers := map[string]string{
+		"X-Anysearch-Client": "mcp/1.0.0",
+		"X-Anysearch-Host":   "eino",
+	}
 	if key := os.Getenv("ANYSEARCH_API_KEY"); key != "" {
 		headers["Authorization"] = "Bearer " + key
 	}
@@ -272,7 +279,8 @@ func (c *restClient) post(ctx context.Context, path string, payload any) ([]byte
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-Anysearch-Client", "examples/eino-rest/1.0.0")
+	req.Header.Set("X-Anysearch-Client", "sdk/1.0.0")
+	req.Header.Set("X-Anysearch-Host", "eino")
 	if c.apiKey != "" {
 		req.Header.Set("Authorization", "Bearer "+c.apiKey)
 	}

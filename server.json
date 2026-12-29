@@ -19,6 +19,12 @@
           "value": "mcp/1.0.0"
         },
         {
+          "name": "X-Anysearch-Host",
+          "description": "Optional. Host client identifier for custom or generic MCP SDK clients that do not set a distinct clientInfo.name during MCP initialize.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
           "name": "Authorization",
           "description": "Optional. Enter Bearer followed by a space and your AnySearch API key.",
           "isRequired": false,

@@ -192,7 +192,24 @@ npx -y @deepseek-ai/dsh --profile web --dump-config
 npx -y @deepseek-ai/dsh web
 ```
 
-Requires **Node.js 22.19 or 24+** and **pnpm 11.7** in `PATH`; the plugin takes over native `web_search`/`web_fetch` and adds `anysearch_capabilities`, `anysearch_search`, and `anysearch_batch_search`.
+Requires **Node.js 22.19 or 24+** and **pnpm 11.7** in `PATH`; the plugin automatically sends `X-Anysearch-Client: dsh/<version>`, takes over native `web_search`/`web_fetch`, and adds `anysearch_capabilities`, `anysearch_search`, and `anysearch_batch_search`.
+
+If you use a generic MCP client in DeepSeek Harness (such as `@deepseek-ai/dsh-mcp-client`) instead of the dedicated plugin above, point it to the Streamable HTTP endpoint:
+
+```json
+{
+  "mcpServers": {
+    "anysearch": {
+      "type": "http",
+      "url": "https://api.anysearch.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
+        "X-Anysearch-Client": "mcp/1.0.0"
+      }
+    }
+  }
+}
+```
 
 ### Hermes Agent
 
@@ -226,8 +243,6 @@ mcp_servers:
   }
 }
 ```
-
-> `claude mcp add --header ...` writes the key in plaintext to `~/.claude.json`; use project `.mcp.json` with `${ANYSEARCH_API_KEY}` to avoid plaintext keys (on Windows PowerShell, prefer `.mcp.json` for variable expansion).
 
 ## Tool Reference
 

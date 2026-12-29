@@ -192,7 +192,24 @@ npx -y @deepseek-ai/dsh --profile web --dump-config
 npx -y @deepseek-ai/dsh web
 ```
 
-前置要求：`PATH` 中需具备 **Node.js 22.19 或 24+** 与 **pnpm 11.7**；插件会接管原生 `web_search`/`web_fetch`，并新增 `anysearch_capabilities`、`anysearch_search` 与 `anysearch_batch_search`。
+前置要求：`PATH` 中需具备 **Node.js 22.19 或 24+** 与 **pnpm 11.7**；插件会自动发送 `X-Anysearch-Client: dsh/<version>`，接管原生 `web_search`/`web_fetch`，并新增 `anysearch_capabilities`、`anysearch_search` 与 `anysearch_batch_search`。
+
+如果在 DeepSeek Harness 中不使用上述专用插件，而是使用通用 MCP 客户端（如 `@deepseek-ai/dsh-mcp-client`），请将 MCP URL 配置为 Streamable HTTP 端点：
+
+```json
+{
+  "mcpServers": {
+    "anysearch": {
+      "type": "http",
+      "url": "https://api.anysearch.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ANYSEARCH_API_KEY}",
+        "X-Anysearch-Client": "mcp/1.0.0"
+      }
+    }
+  }
+}
+```
 
 ### Hermes Agent
 
@@ -226,8 +243,6 @@ mcp_servers:
   }
 }
 ```
-
-> `claude mcp add --header ...` 会将 Key 明文写入 `~/.claude.json`；建议改用项目 `.mcp.json` 并通过 `${ANYSEARCH_API_KEY}` 注入（Windows PowerShell 下也请优先使用 `.mcp.json` 进行环境变量展开）。
 
 ## 工具参数参考
 
