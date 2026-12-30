@@ -35,7 +35,7 @@ from crewai.mcp import MCPServerHTTP
 
 headers = {
     "X-Anysearch-Client": "mcp/1.0.0",
-    "X-Anysearch-Host": "crewai",
+    "X-Anysearch-Agent": "crewai",
 }
 if api_key := os.getenv("ANYSEARCH_API_KEY"):
     headers["Authorization"] = f"Bearer {api_key}"
@@ -98,7 +98,7 @@ import { generateText, stepCountIs } from 'ai';
 async function main() {
   const headers: Record<string, string> = {
     'X-Anysearch-Client': 'mcp/1.0.0',
-    'X-Anysearch-Host': 'vercel-ai-sdk',
+    'X-Anysearch-Agent': 'vercel-ai-sdk',
   };
   if (process.env.ANYSEARCH_API_KEY) {
     headers.Authorization = `Bearer ${process.env.ANYSEARCH_API_KEY}`;
@@ -155,7 +155,7 @@ from agents import Agent, HostedMCPTool, Runner
 async def main() -> None:
     headers = {
         "X-Anysearch-Client": "mcp/1.0.0",
-        "X-Anysearch-Host": "openai-agents-sdk",
+        "X-Anysearch-Agent": "openai-agents-sdk",
     }
     if api_key := os.getenv("ANYSEARCH_API_KEY"):
         headers["Authorization"] = f"Bearer {api_key}"
@@ -199,7 +199,7 @@ from agents.mcp import MCPServerStreamableHttp
 async def main() -> None:
     headers = {
         "X-Anysearch-Client": "mcp/1.0.0",
-        "X-Anysearch-Host": "openai-agents-sdk",
+        "X-Anysearch-Agent": "openai-agents-sdk",
     }
     if api_key := os.getenv("ANYSEARCH_API_KEY"):
         headers["Authorization"] = f"Bearer {api_key}"

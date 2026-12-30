@@ -19,7 +19,7 @@
           "value": "mcp/1.0.0"
         },
         {
-          "name": "X-Anysearch-Host",
+          "name": "X-Anysearch-Agent",
           "description": "Optional. Host client identifier for custom or generic MCP SDK clients that do not set a distinct clientInfo.name during MCP initialize.",
           "isRequired": false,
           "isSecret": false
